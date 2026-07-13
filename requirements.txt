@@ -1,0 +1,28 @@
+# --- Core Deep Learning Framework ---
+torch>=2.1.0
+torchaudio
+torchvision
+
+# --- Tokenization & Text Processing ---
+tiktoken>=0.5.0
+sentencepiece>=0.1.99
+datasets>=2.14.0
+
+# --- Scientific Computing & Utilities ---
+numpy>=1.24.0
+scipy>=1.10.0
+tqdm>=4.65.0
+pydantic>=2.0.0
+
+# --- Experiment Tracking & Visualization ---
+wandb>=0.15.0
+matplotlib>=3.7.0
+
+# --- Profiling & Optimization (CS336 Benchmarking) ---
+triton>=2.1.0; platform_system == 'Linux'
+psutil>=5.9.0
+
+# --- Code Style & Testing ---
+pytest>=7.4.0
+black>=23.0.0
+ruff>=0.1.0
