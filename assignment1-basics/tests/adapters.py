@@ -8,6 +8,7 @@ import numpy.typing as npt
 import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
+from cs336_basics import find_chunk_boundaries, init_vocab, pre_tokenize, compute_merge, bpe_state
 
 
 def run_linear(
@@ -563,7 +564,7 @@ def get_tokenizer(
 
 
 def run_train_bpe(
-    input_path: str | os.PathLike,
+    input_path: str | os.PathLike, # means the path could be a string or a PathLike object(eg Pathlib.Path)
     vocab_size: int,
     special_tokens: list[str],
     **kwargs,
@@ -589,4 +590,15 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
-    raise NotImplementedError
+    # built a bpe_state object to store the vocab, merges, and pre_token_counter
+    state = bpe_state(input_path=input_path, 
+                      vocab_size=vocab_size, 
+                      special_tokens=[bytes(token, "utf-8") for token in special_tokens])
+    # init the vocab
+    init_vocab(state)
+    # pre_tokenize the input_path and count the frequency of each pre-token
+    pre_tokenize(state)
+    # compute the merges and update the vocab and merges in the state object
+    compute_merge(state) 
+
+    return state.vocab, state.merges
